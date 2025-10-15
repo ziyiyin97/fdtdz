@@ -25,13 +25,17 @@ _NUM_PAD_CELLS = 4
 
 def _preset_launch_params(device_kind):
   """Returns ``(block, grid, spacing, cc)`` parameters for ``device_kind``."""
-  if device_kind == "Quadro RTX 4000":
+  normalized_kind = device_kind.upper()
+  if "QUADRO RTX 4000" in normalized_kind:
     return ((2, 4), (6, 6), 2, (7, 5))
-  elif device_kind == "Tesla T4":
+  elif "TESLA T4" in normalized_kind or "NVIDIA T4" in normalized_kind:
     return ((2, 4), (8, 5), 2, (7, 5))
-  elif "V100" in device_kind:
+  elif "V100" in normalized_kind:
     return ((2, 4), (10, 8), 2, (7, 0))
-  elif "A100" in device_kind:
+  elif "H100" in normalized_kind or "GH200" in normalized_kind:
+    # Hopper parts expose 132 SMs; use the same launch spacing as Ampere.
+    return ((2, 4), (12, 11), 4, (8, 0))
+  elif "A100" in normalized_kind:
     return ((2, 4), (12, 9), 4, (8, 0))
   else:
     raise ValueError(

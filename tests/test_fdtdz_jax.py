@@ -16,6 +16,13 @@ import numpy as np
 # autopep8: on
 
 
+def test_preset_launch_params_hopper():
+  params = fdtdz_jax._preset_launch_params("NVIDIA GH200 Grace Hopper")
+  assert params == ((2, 4), (12, 11), 4, (8, 0))
+  # Ensure H100 variants reuse the Hopper configuration.
+  assert fdtdz_jax._preset_launch_params("NVIDIA H100 80GB PCIe") == params
+
+
 def _ramped_sin(wavelength, ramp, dt, tt, delay=4):
   """Sine function with a gradual ramp."""
   t = (2 * np.pi * dt / wavelength) * np.arange(tt, dtype=np.float32)
